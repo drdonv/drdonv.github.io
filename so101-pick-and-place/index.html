@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>104 trials of one ACT policy on an SO-101 arm · Dhanvi Ganti</title>
+<meta name="description" content="Case study: one ACT policy, one SO-101 arm, one die, one pad, one start position. 94 of 104 recorded trials succeeded.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../">Dhanvi Ganti</a>
+  <nav>
+    <a href="../#work">Work</a>
+    <a class="hide-sm" href="../#hub">Models &amp; data</a>
+    <a class="hide-sm" href="../#about">About</a>
+    <a href="https://github.com/drdonv/so101-pick-and-place-case-study">Repo</a>
+  </nav>
+</div></header>
+
+<main class="wrap">
+<p class="crumb"><a href="../#work">← All work</a></p>
+
+<div class="cs-head">
+  <div>
+    <p class="eyebrow">Case study, December 2026</p>
+    <h1>104 trials of one ACT policy on an SO-101 arm</h1>
+    <p>One ACT policy picks up a die and places it on a paper pad. The die, pad, and start position were the same for every trial. All 104 recorded trials are in the per-trial labels and the video.</p>
+  </div>
+  <div class="hero-num">
+    <b>94/104</b>
+    <span>trials succeeded (90.4%)</span>
+    <small>94/103 excluding one run ended by a false temperature reading<br>71/72 after fixing the gripper's start pose</small>
+  </div>
+</div>
+
+<div class="pair">
+  <figure class="clip">
+    <video src="/assets/so101-ep46-success.mp4" poster="/assets/so101-ep46-poster.jpg" muted loop playsinline preload="metadata" data-auto></video>
+    <figcaption>Success, ep 46, 14.3 s at normal speed. The median post-fix success took 14.4 s.</figcaption>
+  </figure>
+  <figure class="clip">
+    <video src="/assets/so101-ep71-no-release.mp4" poster="/assets/so101-ep71-poster.jpg" muted loop playsinline preload="metadata" data-auto></video>
+    <figcaption>Failure, ep 71, the only failure after the fix. The arm held the die over the pad for 47 s and never opened the gripper.</figcaption>
+  </figure>
+</div>
+<p class="todo" style="margin-top:1.25rem"><b>TODO(youtube-link)</b>: full video, all 104 trials, unedited policy-run segments in run order. Resets between trials were not recorded, so it is not a continuous recording.</p>
+
+<div class="cs-body">
+
+<section id="contract">
+  <p class="label">01 · Success contract</p>
+  <h2>Success rule</h2>
+  <div class="prose">
+    <p>A trial is a <b>success</b> if at most 50% of the die's visible area is off the pad in the overhead after-photo. The arm moves to rest and waits 1.5 s before that photo is taken. An automatic scorer applies the rule to the photo.</p>
+    <p>Video review sets the label when the scorer can't use the photo or the video contradicts it. Whether the policy itself released the die is not part of the contract. In ep 23 the policy never released the die before the time limit. It fell onto the pad during the move to rest, and the after-photo shows 38.8% overhang, so ep 23 counts as a success.</p>
+  </div>
+</section>
+
+<section id="protocol">
+  <p class="label">02 · Protocol</p>
+  <h2>Protocol</h2>
+  <div class="project">
+    <div class="prose">
+      <ul>
+        <li>Same die, same pad, one scripted start position (<code>n_spots = 1</code> in every session log). The die was hand-reset to within a few mm before each trial.</li>
+        <li>Each trial: the die starts at the start spot and the arm starts from rest. The policy runs until the episode ends, then the arm moves to rest, waits 1.5 s, and the after-photo is taken. A servo reading of 65 °C or more ends the episode early.</li>
+        <li>Time limit: 50 s in s02 (session logs); 25 s in s01 per the review notes. Every failed episode ran to about the limit. Most successes ended well before it (median 14.6 s in s01, 14.9 s in s02). The operator can end an episode with a key press, and the logs don't record why an episode ended.</li>
+        <li>Labeling: the scorer marks each photo success, fail, or unscored (photo unusable). Every trial the scorer did not mark a success was reviewed against the video, and so was one scorer success (ep 23).</li>
+      </ul>
+      <p class="todo"><b>TODO(episode-end-rule)</b>: how episodes were ended before the time limit.</p>
+    </div>
+    <dl class="specs">
+      <dt>Robot</dt><dd>SO-101 follower arm</dd>
+      <dt>Policy</dt><dd>ACT, 32 teleoperated demos</dd>
+      <dt>Checkpoint</dt><dd><a href="https://huggingface.co/drdonv/act_so101_saronic_yellow_32eps_armup_ending"><code>9309d0b8</code></a>, same hash in every session</dd>
+      <dt>Cameras</dt><dd>top + wrist, 640×480, 30 fps</dd>
+      <dt>Stack</dt><dd>LeRobot 0.6.2</dd>
+      <dt>Recorded</dt><dd>Dec 1–2, 2026</dd>
+    </dl>
+  </div>
+</section>
+
+<section id="hypothesis">
+  <p class="label">03 · Prior hypothesis</p>
+  <p class="todo"><b>TODO(prior-hypothesis)</b></p>
+</section>
+
+<section id="results">
+  <p class="label">04 · Results</p>
+  <h2>Every trial, in run order</h2>
+  <div class="trials" id="trials">
+    <ul class="legend" aria-label="Legend">
+      <li><i class="s"></i>Success <span class="mono">94</span></li>
+      <li><i class="g">G</i>Grasp failure <span class="mono">7</span></li>
+      <li><i class="p">P</i>Place failure <span class="mono">2</span></li>
+      <li><i class="x">×</i>Excluded <span class="mono">1</span></li>
+    </ul>
+    <p class="block-head"><span>ep 0–31 · gripper started almost closed</span><b>23/32</b></p>
+    <div class="cells" data-from="0" data-to="31"></div>
+    <p class="block-head"><span>ep 32–103 · after the start-pose fix</span><b>71/72</b></p>
+    <div class="cells" data-from="32" data-to="103"></div>
+    <p class="chart-note">One square per trial, in run order, left to right. Hover a square for its label and review note. Per-trial labels: <a href="https://github.com/drdonv/so101-pick-and-place-case-study/blob/main/trials.csv">trials.csv</a>.</p>
+    <div class="tip" role="status"></div>
+  </div>
+
+  <h3>Headline candidates</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Measure</th><th>Episodes</th><th class="num">Successes</th><th class="num">Rate</th></tr></thead>
+    <tbody>
+      <tr><td><b>All recorded trials (headline)</b></td><td>0–103 (104)</td><td class="num">94</td><td class="num"><b>94/104 (90.4%)</b></td></tr>
+      <tr><td>Excluding ep 14 (false temperature abort)</td><td>103</td><td class="num">94</td><td class="num">94/103 (91.3%)</td></tr>
+      <tr><td>First 100 in run order</td><td>0–99 (100)</td><td class="num">90</td><td class="num">90/100 (90.0%)</td></tr>
+      <tr><td>Start-pose bug block</td><td>0–31 (32)</td><td class="num">23</td><td class="num">23/32 (71.9%)</td></tr>
+      <tr><td>After start-pose fix</td><td>32–103 (72)</td><td class="num">71</td><td class="num">71/72 (98.6%)</td></tr>
+    </tbody>
+  </table></div>
+  <p class="chart-note" style="margin-top:.6rem">Ep 14 counts as a non-success wherever it is in the denominator. Counting a die the policy never released as a failure (ep 23) would make the headline 93/104.</p>
+
+  <h3>Failure stages (the 10 non-successes)</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Stage</th><th class="num">Count</th><th>Episodes</th></tr></thead>
+    <tbody>
+      <tr><td>reach</td><td class="num">0</td><td>–</td></tr>
+      <tr><td>grasp</td><td class="num">7</td><td>4, 7, 11, 18, 27, 29, 31</td></tr>
+      <tr><td>lift</td><td class="num">0</td><td>–</td></tr>
+      <tr><td>place</td><td class="num">2</td><td>13, 71</td></tr>
+      <tr><td>not attributed (excluded: false temperature abort)</td><td class="num">1</td><td>14</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="failures">
+  <p class="label">05 · Failure attribution</p>
+  <h2>Failures</h2>
+  <div class="prose">
+    <ul>
+      <li><b>Grasp (7):</b> the die was never lifted, and 4 of the 7 review notes say it was pushed or nudged. All 7 are in ep 0–31, the block where the gripper started almost closed. There are none after the fix.</li>
+      <li><b>Place (2):</b> both are the same pattern, the arm carried the die and never released it. In ep 13 the die was still in the gripper at the 25 s limit and fell during the move to rest (51.5% overhang). In ep 71 the arm held the die over the pad for the whole 47 s, and the pad is empty in the after-photo.</li>
+      <li>The same never-release behaviour appears in two trials that are not failures. In ep 23 (success) the die fell onto the pad during the move to rest with 38.8% overhang. In ep 14 (excluded) the die was held over the pad when the false temperature abort ended the run.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="iteration">
+  <p class="label">06 · Iteration logic</p>
+  <h2>The start-pose bug</h2>
+  <div class="prose">
+    <p>The session logs show the bug directly. The gripper's logged start position was about 11 (almost closed) in ep 0–31 and about 37 from ep 32 on. Ep 0–31 went 23/32 and ep 32–103 went 71/72. Within s01 alone, where the time limit stayed at 25 s, ep 32–49 went 18/18.</p>
+  </div>
+  <p class="todo"><b>TODO(iteration-story)</b>: what was changed, what fixed it, and the alternatives that were rejected.</p>
+</section>
+
+<section id="frontier">
+  <p class="label">07 · Frontier</p>
+  <div class="prose"><p>This arm-A run is recorded as the baseline for a planned two-arm policy-transfer study.</p></div>
+  <p class="todo"><b>TODO(frontier)</b></p>
+</section>
+
+<section id="limits">
+  <p class="label">08 · Honest limits</p>
+  <h2>Limits</h2>
+  <div class="prose">
+    <ul>
+      <li><b>Narrow scope.</b> One die, one pad, one scripted start position, one arm, one checkpoint, a fixed scene and lighting. The hand reset was not measured per trial. This says nothing about other objects, positions, lighting, or arms.</li>
+      <li><b>Per-trial segments, not continuous footage.</b> Only the policy-run segment of each trial was recorded. Resets were not filmed.</li>
+      <li><b>Scorer vs. video review.</b> Of 104 photos the scorer passed 89 (all kept), failed 7 (video review overturned one, ep 50, a stale after-photo), and could not score 8. One reviewer made every video-review label.</li>
+      <li><b>Open item, scorer buckets:</b> the reported 89 sure successes / 6 fails / 8 unusable sums to 103; the labels give 89 / 7 / 8 = 104, with ep 14 in the unusable bucket. Not reconciled.</li>
+      <li><b>Open item, stage tally:</b> the reported tally is 6 grasp / 5 place (11); the labels give 7 grasp / 2 place / 1 excluded (10). Not reconciled.</li>
+      <li><b>Stage labels.</b> Review used only grasp (never lifted) and place (carried but ended more than 50% off the pad). Reach and lift were never separate labels, so their 0 counts mean none was labeled that way.</li>
+      <li><b>Changes between sessions.</b> The time limit went from 25 s (s01) to 50 s (s02), and 54 of the 72 post-fix trials are from s02.</li>
+      <li><b>The scorer measures in pixels</b>, with no mm calibration. The die is nearly as dark as the table, so it is only visible on the paper or the tape border.</li>
+      <li><b>Not in these 104.</b> A later session, s03, with the same settings went 41/46 (one aborted run excluded; 1 grasp and 4 place failures). A separate 2-episode s01 dataset recorded three minutes before ep 0 is not counted.</li>
+    </ul>
+    <p class="todo"><b>TODO(earlier-s01-dataset)</b>: say what those two runs were.</p>
+    <p class="more"><a href="https://github.com/drdonv/so101-pick-and-place-case-study">Full write-up and per-trial labels on GitHub →</a></p>
+  </div>
+</section>
+
+</div>
+</main>
+
+<footer><div class="wrap">Dhanvi Ganti · updated December 2026</div></footer>
+
+<script src="trials-data.js"></script>
+<script>
+// Trial squares, built from trials-data.js (generated from trials.csv): [episode, s|f|x, stage, session, review note]
+const root = document.getElementById('trials'), tip = root.querySelector('.tip');
+const verdict = { s: 'success', f: 'fail', x: 'excluded' };
+root.querySelectorAll('.cells').forEach(box => {
+  const from = +box.dataset.from, to = +box.dataset.to;
+  TRIALS.filter(t => t[0] >= from && t[0] <= to).forEach(([ep, v, stage, session, note]) => {
+    const c = document.createElement('div');
+    const cls = v === 'f' ? (stage === 'grasp' ? 'g' : 'p') : v;
+    c.className = 'cell ' + cls;
+    c.textContent = cls === 'g' ? 'G' : cls === 'p' ? 'P' : cls === 'x' ? '×' : '';
+    const label = `ep ${ep} · ${verdict[v]}${stage ? ' · ' + stage : ''}`;
+    c.setAttribute('aria-label', label + (note ? '. ' + note : ''));
+    if (v !== 's') c.tabIndex = 0;
+    c.dataset.tip = `<b>${label}</b><br>${session}${note ? '<br>' + note : ''}`;
+    box.appendChild(c);
+  });
+});
+function show(e) {
+  const c = e.target.closest('.cell'); if (!c) return;
+  tip.innerHTML = c.dataset.tip; tip.classList.add('on');
+  const r = root.getBoundingClientRect(), b = c.getBoundingClientRect();
+  let x = b.left - r.left + b.width / 2 - tip.offsetWidth / 2;
+  x = Math.max(8, Math.min(x, r.width - tip.offsetWidth - 8));
+  tip.style.left = x + 'px'; tip.style.top = (b.top - r.top - tip.offsetHeight - 8) + 'px';
+}
+const hide = () => tip.classList.remove('on');
+root.addEventListener('mouseover', show); root.addEventListener('focusin', show);
+root.addEventListener('mouseout', hide); root.addEventListener('focusout', hide);
+
+// Clips autoplay muted when in view, unless reduced motion is set.
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && !still ? e.target.play().catch(() => {}) : e.target.pause()));
+document.querySelectorAll('video[data-auto]').forEach(v => { if (still) v.controls = true; io.observe(v); });
+</script>
+</body>
+</html>

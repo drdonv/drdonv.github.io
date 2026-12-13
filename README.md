@@ -1,4 +1,3 @@
-# Dhanvi Ganti's Personal Website
-This is a personal website built using the Hack4Impact Starter Pack!
+# drdonv.github.io
 
-Visit it here! https://drdonv.github.io
+Personal site. Plain HTML + CSS, no build step. Preview locally with `python3 -m http.server`.

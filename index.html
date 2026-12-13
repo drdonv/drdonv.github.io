@@ -1,32 +1,276 @@
-<!DOCTYPE html>
-<html>
-    <head>
-        <title>
-            Dhanvi's website
-        </title>
-        <link rel="stylesheet" type="text/css" href="styles.css" />
-    </head>
-    <body class="index">
-        <nav class="navbar">
-            <h1 class="logo"><a href="index.html">DG</a></h1>
-            <ul class="nav-list">
-                <li class="nav"><a href="index.html">Home</a></li>
-                <li class="nav"><a href="blog.html">Blog</a></li>
-                <li class="nav"><a href="portfolio.html">Portfolio</a></li>
-                <li class="nav"><a href="resume.html">Resume</a></li>
-                <li class="nav"><a href="contact.html">Contact</a></li>
-            </ul>
-        </nav>
-        <main>
-            <h1 class="page-title">ABOUT ME</h1>
-            <div class="about">
-                <div class="about-image"><img src="nature.avif" alt="Tree in a beautiful sunset"></div>
-                <div class="about-text">
-                    <p>I am <strong>Dhanvi Ganti</strong>, and I am a <strong>freshman</strong> at <strong>CalPoly San Luis Obispo</strong>.</p>
-                    <p>As a <em><strong>computer science</em></strong> major, I like using my laptop to build fun scripts and I'm into card magic.</p>
-                </div>
-            </div>
-        </main>
-        <footer>© 2023 Dhanvi Ganti | All Rights Reserved</footer>
-    </body>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dhanvi Ganti · robot learning</title>
+<meta name="description" content="Dhanvi Ganti, CS student at Cal Poly SLO. Robot learning: imitation learning, VLAs, and LLM planners on real robot arms. 3rd place, X Square Robot Embodied AI Hackathon.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#">Dhanvi Ganti</a>
+  <nav>
+    <a href="#work">Work</a>
+    <a class="hide-sm" href="#hub">Models &amp; data</a>
+    <a class="hide-sm" href="#about">About</a>
+    <a href="https://github.com/drdonv">GitHub</a>
+  </nav>
+</div></header>
+
+<main class="wrap">
+
+<div class="hero">
+  <div>
+    <p class="eyebrow">Robot learning, Cal Poly SLO</p>
+    <h1>I teach a low-cost robot arm new tasks from a few dozen demonstrations, then measure how often it actually works.</h1>
+    <p>I'm a computer science student at Cal Poly San Luis Obispo. I record teleoperated demos on an SO-101 arm, train imitation-learning and vision-language-action policies on them (ACT, π0.5) with LeRobot, and use LLMs to plan multi-step tasks on top of those policies.</p>
+    <div class="btns">
+      <a class="btn primary" href="so101-pick-and-place/">Read the 104-trial case study →</a>
+      <a class="btn" href="https://github.com/drdonv">GitHub</a>
+      <a class="btn" href="https://huggingface.co/drdonv">Hugging Face</a>
+      <!-- TODO: email / LinkedIn / resume -->
+    </div>
+  </div>
+  <figure class="clip">
+    <video src="/assets/so101-ep46-success.mp4" poster="/assets/so101-ep46-poster.jpg" muted loop playsinline preload="metadata" data-auto></video>
+    <figcaption>Trial 46 of 104, at normal speed.</figcaption>
+  </figure>
+</div>
+
+
+<section id="work">
+  <p class="label">Selected work</p>
+  <div class="cards">
+    <a class="card" href="so101-pick-and-place/">
+      <div class="thumb"><img src="/assets/so101-ep46-poster.jpg" alt="Overhead view of the SO-101 arm placing a die on the paper pad"></div>
+      <div class="body">
+        <p class="label" style="margin:0">Real robot</p>
+        <h3>104 trials of one ACT policy</h3>
+        <p>Every trial labeled and on video. All 7 grasp failures came in the 32 trials where the gripper started almost closed; after fixing that, 71 of 72 succeeded.</p>
+        <span class="go">Read the case study</span>
+      </div>
+    </a>
+    <a class="card" href="#hackathon">
+      <div class="thumb"><img src="/assets/hackathon-flower-poster.jpg" alt="Two-armed robot handing over a flower" style="object-position:center 35%"></div>
+      <div class="body">
+        <p class="label" style="margin:0">Hackathon</p>
+        <h3>A VLM that plans and checks the work of a VLA</h3>
+        <p>3rd overall at X Square Robot's Embodied AI Hackathon. Claude breaks a household task into steps and checks each one, while WALL-OSS does the moving.</p>
+        <span class="go">How it works</span>
+      </div>
+    </a>
+    <a class="card" href="#pusht">
+      <div class="thumb" style="display:grid;place-items:center;background:var(--surface);border-bottom:1px solid var(--rule)">
+        <svg viewBox="0 0 300 150" width="78%" aria-hidden="true">
+          <g fill="var(--accent)">
+            <rect x="10" y="31" width="44" height="109" rx="4"/><rect x="68" y="43" width="44" height="97" rx="4"/>
+            <rect x="126" y="50" width="44" height="90" rx="4"/><rect x="184" y="38" width="44" height="102" rx="4"/>
+            <rect x="242" y="35" width="44" height="105" rx="4"/>
+          </g>
+          <g font-family="JetBrains Mono, monospace" font-size="11" fill="var(--ink-2)" text-anchor="middle">
+            <text x="32" y="24">73%</text><text x="90" y="36">65%</text><text x="148" y="43">60%</text><text x="206" y="31">68%</text><text x="264" y="28">70%</text>
+          </g>
+        </svg>
+      </div>
+      <div class="body">
+        <p class="label" style="margin:0">Simulation</p>
+        <h3>How many denoising steps does a diffusion policy need?</h3>
+        <p>500 PushT rollouts across five step counts. Going from 100 steps down to 5 made no measurable difference to the win rate.</p>
+        <span class="go">See the sweep</span>
+      </div>
+    </a>
+    <a class="card" href="#die-pick">
+      <div class="thumb"><img src="/assets/die-pick-poster.jpg" alt="Overhead view of the SO-101 arm and a die on tape pads"></div>
+      <div class="body">
+        <p class="label" style="margin:0">Real robot</p>
+        <h3>Pick-and-place on an SO-101 arm</h3>
+        <p>An ACT policy trained on 51 of my own teleoperated demos, evaluated on ten episodes in a row, every one kept.</p>
+        <span class="go">Watch the runs</span>
+      </div>
+    </a>
+  </div>
+</section>
+
+<section id="hackathon">
+  <p class="label">Hackathon</p>
+  <div class="project">
+    <div>
+      <h2>A VLM that plans and checks the work of a VLA</h2>
+      <p class="dek">3rd overall at X Square Robot's Embodied AI Hackathon. We built a harness that lets a vision-language model break a household task into steps and check each one, while a vision-language-action model does the moving.</p>
+      <div class="pair" style="align-items:start">
+        <div class="prose">
+          <h3 style="margin-top:0">How it works</h3>
+          <ol class="steps">
+            <li><b>Plan.</b> Claude reads the task and turns it into a checklist of single actions, like "pick up the carrot" or "put it in the basket".</li>
+            <li><b>Act.</b> A state machine sends WALL-OSS, the robot's VLA, one short instruction at a time. It watches the gripper and arm state to tell when the step has finished.</li>
+            <li><b>Check.</b> The arm holds still while Claude looks at the camera feed. Depending on what it sees, the state machine moves on, retries with different wording, or backs the arm off and opens the gripper to recover.</li>
+          </ol>
+          <p>The harness sits between the robot and the model as a WebSocket proxy, so the only thing it changes is the instruction text. As a safety check, any reply that would jump the arm more than 15&nbsp;cm is dropped and the session closes.</p>
+          <p class="more">Built with Jake Maier. <a href="https://www.linkedin.com/feed/update/urn:li:activity:7531293674115149824/">Jake's write-up on LinkedIn →</a></p>
+        </div>
+        <figure class="media" style="max-width:20rem">
+          <video src="/assets/hackathon-flower.mp4" poster="/assets/hackathon-flower-poster.jpg" controls muted playsinline preload="none"></video>
+          <figcaption>Handing over a flower, in real time and unedited. <a href="https://x.com/drdonv1/status/2124380756592201810">Original post on X</a>.</figcaption>
+        </figure>
+      </div>
+    </div>
+    <dl class="specs">
+      <dt>Robot</dt><dd>Quanta X1 Pro, two arms</dd>
+      <dt>VLA</dt><dd>WALL-OSS (X Square Robot)</dd>
+      <dt>VLM</dt><dd>Claude Sonnet 5.5</dd>
+      <dt>Stack</dt><dd>Python, WebSockets</dd>
+      <dt>Team</dt><dd>Jake Maier and me</dd>
+      <dt>Result</dt><dd>3rd overall</dd>
+    </dl>
+  </div>
+</section>
+
+<section id="pusht">
+  <p class="label">Simulation</p>
+  <div class="project">
+    <div>
+      <h2>How many denoising steps does a diffusion policy need?</h2>
+      <p class="dek">I ran a diffusion policy on PushT with 100 seeds at each of five step counts, 500 rollouts in total. Going from 100 steps down to 5 made no measurable difference to the win rate.</p>
+      <figure class="chart">
+        <svg viewBox="0 0 560 250" role="img" aria-labelledby="chart-t">
+          <title id="chart-t">PushT win rate by denoising steps: 100 steps 73%, 50 steps 65%, 25 steps 60%, 10 steps 68%, 5 steps 70%. 100 seeds each.</title>
+          <line class="grid" x1="44" x2="548" y1="206.0" y2="206.0"/><text class="tick" x="36" y="210.0" text-anchor="end">0%</text>
+<line class="grid" x1="44" x2="548" y1="158.5" y2="158.5"/><text class="tick" x="36" y="162.5" text-anchor="end">25%</text>
+<line class="grid" x1="44" x2="548" y1="111.0" y2="111.0"/><text class="tick" x="36" y="115.0" text-anchor="end">50%</text>
+<line class="grid" x1="44" x2="548" y1="63.5" y2="63.5"/><text class="tick" x="36" y="67.5" text-anchor="end">75%</text>
+<line class="grid" x1="44" x2="548" y1="16.0" y2="16.0"/><text class="tick" x="36" y="20.0" text-anchor="end">100%</text>
+<g class="bar" tabindex="0"><title>100 steps: 73/100 won (95% CI 64–81%)</title><rect class="hit" x="44.0" y="16" width="100.8" height="220"/><path d="M66.4,206 V71.3 Q66.4,67.3 70.4,67.3 H118.4 Q122.4,67.3 122.4,71.3 V206 Z"/><line class="ci" x1="94.4" x2="94.4" y1="52.6" y2="85.2"/><line class="ci" x1="88.4" x2="100.4" y1="52.6" y2="52.6"/><line class="ci" x1="88.4" x2="100.4" y1="85.2" y2="85.2"/><text class="val" x="128.4" y="79.3">73%</text><text class="tick" x="94.4" y="226" text-anchor="middle">100</text></g>
+<g class="bar" tabindex="0"><title>50 steps: 65/100 won (95% CI 55–74%)</title><rect class="hit" x="144.8" y="16" width="100.8" height="220"/><path d="M167.2,206 V86.5 Q167.2,82.5 171.2,82.5 H219.2 Q223.2,82.5 223.2,86.5 V206 Z"/><line class="ci" x1="195.2" x2="195.2" y1="66.1" y2="101.0"/><line class="ci" x1="189.2" x2="201.2" y1="66.1" y2="66.1"/><line class="ci" x1="189.2" x2="201.2" y1="101.0" y2="101.0"/><text class="val" x="229.2" y="94.5">65%</text><text class="tick" x="195.2" y="226" text-anchor="middle">50</text></g>
+<g class="bar" tabindex="0"><title>25 steps: 60/100 won (95% CI 50–69%)</title><rect class="hit" x="245.6" y="16" width="100.8" height="220"/><path d="M268.0,206 V96.0 Q268.0,92.0 272.0,92.0 H320.0 Q324.0,92.0 324.0,96.0 V206 Z"/><line class="ci" x1="296.0" x2="296.0" y1="74.8" y2="110.6"/><line class="ci" x1="290.0" x2="302.0" y1="74.8" y2="74.8"/><line class="ci" x1="290.0" x2="302.0" y1="110.6" y2="110.6"/><text class="val" x="330.0" y="104.0">60%</text><text class="tick" x="296.0" y="226" text-anchor="middle">25</text></g>
+<g class="bar" tabindex="0"><title>10 steps: 68/100 won (95% CI 58–76%)</title><rect class="hit" x="346.4" y="16" width="100.8" height="220"/><path d="M368.8,206 V80.8 Q368.8,76.8 372.8,76.8 H420.8 Q424.8,76.8 424.8,80.8 V206 Z"/><line class="ci" x1="396.8" x2="396.8" y1="61.0" y2="95.2"/><line class="ci" x1="390.8" x2="402.8" y1="61.0" y2="61.0"/><line class="ci" x1="390.8" x2="402.8" y1="95.2" y2="95.2"/><text class="val" x="430.8" y="88.8">68%</text><text class="tick" x="396.8" y="226" text-anchor="middle">10</text></g>
+<g class="bar" tabindex="0"><title>5 steps: 70/100 won (95% CI 60–78%)</title><rect class="hit" x="447.2" y="16" width="100.8" height="220"/><path d="M469.6,206 V77.0 Q469.6,73.0 473.6,73.0 H521.6 Q525.6,73.0 525.6,77.0 V206 Z"/><line class="ci" x1="497.6" x2="497.6" y1="57.6" y2="91.2"/><line class="ci" x1="491.6" x2="503.6" y1="57.6" y2="57.6"/><line class="ci" x1="491.6" x2="503.6" y1="91.2" y2="91.2"/><text class="val" x="531.6" y="85.0">70%</text><text class="tick" x="497.6" y="226" text-anchor="middle">5</text></g>
+          <text class="axis-title" x="296" y="246" text-anchor="middle">denoising steps per action</text>
+        </svg>
+        <figcaption>Win rate over 100 seeds for each setting. Whiskers are 95% confidence intervals. Hover a bar for the exact counts.</figcaption>
+      </figure>
+      <div class="prose">
+        <h3>Reading it honestly</h3>
+        <p>With only 100 seeds per setting, all five intervals overlap, so the dip at 25 steps could just be noise. What the data does show is that 5 steps isn't clearly worse than 100, and 5 steps needs 20× less inference compute. I'd re-run with more seeds before treating any one setting as best.</p>
+      </div>
+      <h3>Same game (seed 1001), five settings</h3>
+      <div class="strip" data-autoplay>
+        <figure><video data-src="https://drdonv.github.io/threesixfive/pusht_sims/videos/game002_steps100_win.mp4" muted loop playsinline preload="none"></video><figcaption class="won">100</figcaption></figure>
+        <figure><video data-src="https://drdonv.github.io/threesixfive/pusht_sims/videos/game002_steps050_win.mp4" muted loop playsinline preload="none"></video><figcaption class="won">50</figcaption></figure>
+        <figure><video data-src="https://drdonv.github.io/threesixfive/pusht_sims/videos/game002_steps025_miss-94.8pct.mp4" muted loop playsinline preload="none"></video><figcaption class="lost">25 · 94.8%</figcaption></figure>
+        <figure><video data-src="https://drdonv.github.io/threesixfive/pusht_sims/videos/game002_steps010_miss-47.1pct.mp4" muted loop playsinline preload="none"></video><figcaption class="lost">10 · 47.1%</figcaption></figure>
+        <figure><video data-src="https://drdonv.github.io/threesixfive/pusht_sims/videos/game002_steps005_miss-82.9pct.mp4" muted loop playsinline preload="none"></video><figcaption class="lost">5 · 82.9%</figcaption></figure>
+      </div>
+      <p class="muted" style="font-size:.875rem;margin-top:.75rem">For a miss, the number is the best coverage of the target the T reached. A win needs 95%.</p>
+      <p class="more"><a href="https://drdonv.github.io/threesixfive/pusht_sims/">Browse all 500 rollouts →</a></p>
+    </div>
+    <dl class="specs">
+      <dt>Env</dt><dd>PushT (gym-pusht)</dd>
+      <dt>Policy</dt><dd>Diffusion Policy</dd>
+      <dt>Sweep</dt><dd>100, 50, 25, 10, 5 steps</dd>
+      <dt>Seeds</dt><dd>100 per setting (1000–1099)</dd>
+      <dt>Result</dt><dd>60–73% win rate; no setting clearly better</dd>
+    </dl>
+  </div>
+</section>
+
+<section id="die-pick">
+  <p class="label">Real robot</p>
+  <div class="project">
+    <div>
+      <h2>Pick-and-place on an SO-101 arm</h2>
+      <p class="dek">An ACT policy trained on 51 of my own teleoperated demos. It picks a die off one tape pad and sets it on the other, with no human input during the run.</p>
+      <div class="pair" style="align-items:start">
+        <figure class="media">
+          <video src="https://drdonv.github.io/threesixfive/so101_die/videos/die_pick_highlight.mp4" poster="/assets/die-pick-poster.jpg" controls muted playsinline preload="none"></video>
+          <figcaption>One autonomous run, played at 1.5× speed.</figcaption>
+        </figure>
+        <div class="prose">
+          <h3 style="margin-top:0">What I did</h3>
+          <p>I set up one overhead webcam with autofocus turned off so the image stays the same from one episode to the next. I recorded demonstrations by teleoperating the arm with a leader arm, then trained ACT (Action Chunking with Transformers) on them. To evaluate it, I ran ten episodes in a row and kept every one.</p>
+          <h3>Since then</h3>
+          <p>I've moved the die to random positions and added a wrist camera (datasets below), and I'm fine-tuning π0.5 on the same data to compare against ACT.</p>
+        </div>
+      </div>
+      <figure class="media" style="margin-top:2rem">
+        <video src="https://drdonv.github.io/threesixfive/so101_die/videos/run10_grid.mp4" poster="/assets/die-pick-grid-poster.jpg" controls muted playsinline preload="none"></video>
+        <figcaption>All ten runs from one evaluation session (Nov 3), side by side at 1× speed. I reset the die by hand between runs; the resets aren't shown.</figcaption>
+      </figure>
+      <p class="more"><a href="https://drdonv.github.io/threesixfive/so101_die/">Watch each run on its own →</a> &nbsp; <a href="so101-pick-and-place/">The 104-trial evaluation →</a></p>
+    </div>
+    <dl class="specs">
+      <dt>Robot</dt><dd>SO-101, leader/follower teleop</dd>
+      <dt>Policy</dt><dd>ACT</dd>
+      <dt>Data</dt><dd>51 demos, recorded by me</dd>
+      <dt>Camera</dt><dd>1 top-down webcam, 640×480</dd>
+      <dt>Eval</dt><dd>10 consecutive runs, unedited</dd>
+      <dt>Stack</dt><dd>PyTorch, LeRobot</dd>
+    </dl>
+  </div>
+</section>
+
+<section id="hub">
+  <p class="label">Models &amp; data</p>
+  <h2>Everything I've trained is on Hugging Face</h2>
+  <p class="dek">10 ACT checkpoints and 9 datasets, all recorded on the same arm.</p>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Task</th><th>Datasets</th><th>Policies</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>Die pick, fixed position</td>
+        <td><ul><li><a href="https://huggingface.co/datasets/drdonv/so101_act_pilot"><code>so101_act_pilot</code></a></li></ul></td>
+        <td><ul><li><a href="https://huggingface.co/drdonv/act_so101_pilot"><code>act_so101_pilot</code></a></li><li><a href="https://huggingface.co/drdonv/act_so101_aug"><code>act_so101_aug</code></a></li></ul></td>
+      </tr>
+      <tr>
+        <td>Die pick, varied position</td>
+        <td><ul><li><a href="https://huggingface.co/datasets/drdonv/so101_die_varpos"><code>so101_die_varpos</code></a></li><li><a href="https://huggingface.co/datasets/drdonv/so101_die_varpos_wristcam2"><code>so101_die_varpos_wristcam2</code></a></li></ul></td>
+        <td><ul><li><a href="https://huggingface.co/drdonv/act_so101_die_varpos_25_eps"><code>act_so101_die_varpos_25_eps</code></a></li><li><a href="https://huggingface.co/drdonv/act_so101_die_varpos_50_eps"><code>act_so101_die_varpos_50_eps</code></a></li><li><a href="https://huggingface.co/drdonv/act_so101_die_varpos_wristcam2"><code>act_so101_die_varpos_wristcam2</code></a></li></ul></td>
+      </tr>
+      <tr>
+        <td>Saronic task, wrist camera</td>
+        <td><ul><li><a href="https://huggingface.co/datasets/drdonv/so101_saronic_wristcam"><code>so101_saronic_wristcam</code></a></li><li><a href="https://huggingface.co/datasets/drdonv/so101_saronic_wristcam_25_eps"><code>so101_saronic_wristcam_25_eps</code></a></li><li><a href="https://huggingface.co/datasets/drdonv/so101_saronic_wristcam_50_eps"><code>so101_saronic_wristcam_50_eps</code></a></li></ul></td>
+        <td><ul><li><a href="https://huggingface.co/drdonv/act_so101_saronic_wristcam_25_eps"><code>act_so101_saronic_wristcam_25_eps</code></a></li><li><a href="https://huggingface.co/drdonv/act_so101_saronic_wristcam_50_eps"><code>act_so101_saronic_wristcam_50_eps</code></a></li></ul></td>
+      </tr>
+      <tr>
+        <td>Saronic task, yellow variant</td>
+        <td><ul><li><a href="https://huggingface.co/datasets/drdonv/so101_saronic_yellow"><code>so101_saronic_yellow</code></a></li><li><a href="https://huggingface.co/datasets/drdonv/saronic_wristcam_yellow_50_eps"><code>saronic_wristcam_yellow_50_eps</code></a></li><li><a href="https://huggingface.co/datasets/drdonv/so101_saronic_yellow_32eps_armup_ending"><code>so101_saronic_yellow_32eps_armup_ending</code></a></li></ul></td>
+        <td><ul><li><a href="https://huggingface.co/drdonv/act_so101_saronic_yellow"><code>act_so101_saronic_yellow</code></a></li><li><a href="https://huggingface.co/drdonv/act_saronic_wristcam_yellow_50_eps"><code>act_saronic_wristcam_yellow_50_eps</code></a></li><li><a href="https://huggingface.co/drdonv/act_so101_saronic_yellow_32eps_armup_ending"><code>act_so101_saronic_yellow_32eps_armup_ending</code></a></li></ul></td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section id="about">
+  <p class="label">About</p>
+  <div class="prose">
+    <p>I study computer science at Cal Poly SLO. Before robotics I mostly built web apps and small tools in TypeScript and Python; those are on my <a href="https://github.com/drdonv">GitHub</a>.</p>
+    <p>The best way to reach me is through <a href="https://github.com/drdonv">GitHub</a>. <!-- TODO: replace with email --></p>
+  </div>
+</section>
+
+</main>
+
+<footer><div class="wrap">Dhanvi Ganti · updated December 2026</div></footer>
+
+<script>
+// Hero clip plays when in view; PushT clips load and play only when scrolled to. Reduced motion: no autoplay.
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const io = new IntersectionObserver(entries => entries.forEach(e => {
+  const v = e.target;
+  if (e.isIntersecting) {
+    if (!v.src && v.dataset.src) v.src = v.dataset.src;
+    if (!still) v.play().catch(() => {});
+  } else v.pause();
+}), { rootMargin: '200px' });
+document.querySelectorAll('[data-autoplay] video, video[data-auto]').forEach(v => {
+  if (still) v.controls = true;
+  io.observe(v);
+});
+</script>
+</body>
 </html>
