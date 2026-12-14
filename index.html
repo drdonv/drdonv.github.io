@@ -95,6 +95,15 @@
         <span class="go">See the sweep</span>
       </div>
     </a>
+    <a class="card" href="#pusht-sac">
+      <div class="thumb"><img src="/assets/pusht-sac-poster.jpg" alt="Four PushT boards side by side, one per reward function, after 500k and 1.5M training steps"></div>
+      <div class="body">
+        <p class="label" style="margin:0">Reinforcement learning</p>
+        <h3>Which reward lets SAC finish PushT?</h3>
+        <p>SAC from scratch with four reward functions, 2M steps each. The default reward pays the agent to hover instead of finish; adding the T's pose got closest (median 86% coverage) but still rarely crossed the 95% win line.</p>
+        <span class="go">Compare the rewards</span>
+      </div>
+    </a>
     <a class="card" href="#die-pick">
       <div class="thumb"><img src="/assets/die-pick-poster.jpg" alt="Overhead view of the SO-101 arm and a die on tape pads"></div>
       <div class="body">
@@ -185,6 +194,38 @@
       <dt>Sweep</dt><dd>100, 50, 25, 10, 5 steps</dd>
       <dt>Seeds</dt><dd>100 per setting (1000–1099)</dd>
       <dt>Result</dt><dd>60–73% win rate; no setting clearly better</dd>
+    </dl>
+  </div>
+</section>
+
+<section id="pusht-sac">
+  <p class="label">Reinforcement learning</p>
+  <div class="project">
+    <div>
+      <h2>Which reward lets SAC finish PushT?</h2>
+      <p class="dek">I trained SAC from scratch on PushT with four reward functions, 2M environment steps each. The default reward pays the agent to hover near the goal instead of finishing. Adding the T's pose to the reward got closest, but it still rarely reached the 95% coverage needed to win.</p>
+      <figure class="media">
+        <video src="/assets/pusht-sac-rewards-10007.mp4" poster="/assets/pusht-sac-poster.jpg" controls muted playsinline preload="none"></video>
+        <figcaption>One start position, four rewards, after 500k and 1.5M steps. From this start the pose reward wins in 38 steps. That's rare: <a href="/assets/pusht-sac-rewards-10002.mp4">from another start it stalls at 93%</a>.</figcaption>
+      </figure>
+      <div class="prose">
+        <h3>What I found</h3>
+        <ul>
+          <li><b>The default reward discourages finishing.</b> It pays up to 1 per step and a win ends the episode, so hovering at 90% coverage is worth about 95 in discounted reward, while winning is worth 1. A −1 cost per step makes winning the only way to stop paying.</li>
+          <li><b>Scoring the pose helped most.</b> At 2M steps, ½ coverage + ½ pose closeness − 1 per step reached a median final coverage of 0.86 on 50 fixed start positions, against 0.79 for the default reward and 0.73 for the step cost alone.</li>
+          <li><b>It still parks short of the goal.</b> Its deterministic policy stops the T at 86–93% coverage and won none of those 50 starts at 2M, though it won 16% of its last 333 training episodes, where actions are sampled.</li>
+          <li><b>A curved reward (coverage⁴ − 1) never learned.</b> It's almost flat at −1 until the T is close, so the agent got no signal to climb.</li>
+        </ul>
+        <p>One seed per reward, so small gaps between runs may be noise.</p>
+      </div>
+    </div>
+    <dl class="specs">
+      <dt>Env</dt><dd>PushT (gym-pusht), state observations</dd>
+      <dt>Algorithm</dt><dd>SAC, Stable-Baselines3 defaults</dd>
+      <dt>Rewards</dt><dd>4 variants, one seed each</dd>
+      <dt>Training</dt><dd>2M steps per reward</dd>
+      <dt>Grading</dt><dd>20 fixed starts every 10k steps; 50 at checkpoints</dd>
+      <dt>Result</dt><dd>Best median coverage 0.86; wins still rare</dd>
     </dl>
   </div>
 </section>
