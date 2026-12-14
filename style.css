@@ -57,8 +57,9 @@ code { font-family: var(--mono); font-size: .875em; }
 .top nav a:hover { color: var(--ink); }
 
 /* hero */
-.hero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 3rem; align-items: center; padding: 4.5rem 0 3rem; }
+.hero { display: grid; grid-template-columns: minmax(0, 1fr); padding: 2.5rem 0 3rem; }
 .eyebrow { font-family: var(--mono); font-size: .8125rem; color: var(--ink-2); letter-spacing: .02em; margin: 0 0 1rem; }
+.hero .eyebrow { max-width: none; } /* one line on desktop; .hero p caps paragraphs at 36rem */
 .hero h1 { font-size: clamp(2rem, 4.2vw, 3.25rem); line-height: 1.08; letter-spacing: -.03em; font-weight: 650; margin: 0 0 1.25rem; }
 .hero p { color: var(--ink-2); font-size: 1.0625rem; max-width: 36rem; margin: 0 0 1.5rem; }
 .btns { display: flex; flex-wrap: wrap; gap: .625rem; }
@@ -69,6 +70,11 @@ code { font-family: var(--mono); font-size: .875em; }
 .clip { margin: 0; background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius); overflow: hidden; }
 .clip video { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: #222; }
 .clip figcaption { font-size: .8125rem; color: var(--ink-2); padding: .65rem .85rem; font-family: var(--mono); }
+/* top of homepage: two clips side by side at equal height (square flower clip : 4:3 die clip = 3 : 4) */
+.reel { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 4fr); gap: 1.25rem; align-items: start; padding-top: 2rem; }
+.clip.square video { aspect-ratio: 1; }
+.reel figcaption { font-family: var(--sans); font-size: .9375rem; line-height: 1.5; padding: .8rem .95rem; }
+.reel figcaption b { color: var(--ink); font-weight: 600; }
 
 /* stats */
 .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; padding-bottom: 4rem; }
@@ -184,12 +190,10 @@ footer { border-top: 1px solid var(--rule); padding: 2rem 0 3rem; font-size: .81
 .chart-note { font-size: .8125rem; color: var(--ink-3); margin: 0; }
 
 @media (max-width: 860px) {
-  .hero, .project, .cs-head { grid-template-columns: minmax(0, 1fr); }
+  .reel, .project, .cs-head { grid-template-columns: minmax(0, 1fr); }
   .specs dd { overflow-wrap: anywhere; }
-  .hero { padding-top: 3rem; gap: 0; }
-  .hero-text, .hero-body { display: contents; } /* mobile: headline, clip, buttons, then the intro */
+  .hero-text, .hero-body { display: contents; } /* mobile: headline, buttons, then the intro */
   .hero-head { order: 1; }
-  .hero .clip { order: 2; margin-bottom: 1.75rem; }
   .hero .btns { order: 3; margin-bottom: 1.75rem; }
   .hero-body > p { order: 4; }
   .hero-body > p:last-of-type { margin-bottom: 0; }

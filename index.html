@@ -23,14 +23,25 @@
 
 <main class="wrap">
 
+<div class="reel">
+  <figure class="clip square">
+    <video src="/assets/hackathon-flower-reel.mp4" poster="/assets/hackathon-flower-reel-poster.jpg" muted loop playsinline preload="metadata" data-auto></video>
+    <figcaption><b>Claude Sonnet 5.5 (VLM) directing a WALL-OSS VLA.</b> Claude breaks the task into steps and checks each one on camera before the two-armed robot moves on. 3rd overall at X Square Robot's Embodied AI Hackathon, with Jake Maier. Real time. <a href="#hackathon">How it works&nbsp;→</a></figcaption>
+  </figure>
+  <figure class="clip">
+    <video src="/assets/so101-ep46-success.mp4" poster="/assets/so101-ep46-poster.jpg" muted loop playsinline preload="metadata" data-auto></video>
+    <figcaption><b>My ACT policy on an SO-101 arm, trained on 32 teleoperated demos.</b> After I fixed the start pose it succeeded in 71 of 72 trials; then I ran the same checkpoint on a second, nominally identical arm. Arm A, ep 46, normal speed. <a href="so101-pick-and-place/">The two-arm study&nbsp;→</a></figcaption>
+  </figure>
+</div>
+
 <div class="hero">
   <div class="hero-text">
   <div class="hero-head">
-    <p class="eyebrow">Robot learning, Cal Poly SLO</p>
+    <p class="eyebrow">Cal Poly CS · 2&nbsp;yrs part&#8209;time at Amazon&nbsp;(Kindle) · manipulation&nbsp;robotics</p>
     <h1>One policy, two arms. What changed?</h1>
   </div>
   <div class="hero-body">
-    <p>I ran the same ACT checkpoint on the SO-101 arm it was trained on and on a second, nominally identical SO-101, on one pick-and-place task. The second arm's shoulder calibration had to be tuned for the task, and it re-grasped more often. The overall success-rate difference was inconclusive (Fisher p = 0.19).</p>
+    <p>I ran the same ACT checkpoint on the SO-101 arm it was trained on and on a second, nominally identical SO-101. On the second arm it didn't work at all at first (0% transfer). After I manually recalibrated it, it still did 8 points worse: 82% of trials succeeded, against 90% on the original arm.</p>
     <p>I'm a computer science student at Cal Poly San Luis Obispo. I record teleoperated demos on an SO-101 arm, train imitation-learning and vision-language-action policies on them (ACT, π0.5) with LeRobot, and use LLMs to plan multi-step tasks on top of those policies.</p>
     <div class="btns">
       <a class="btn primary" href="so101-pick-and-place/">Read the two-arm study →</a>
@@ -40,10 +51,6 @@
     </div>
   </div>
   </div>
-  <figure class="clip">
-    <video src="/assets/so101-ep46-success.mp4" poster="/assets/so101-ep46-poster.jpg" muted loop playsinline preload="metadata" data-auto></video>
-    <figcaption>Arm A, ep 46, at normal speed.</figcaption>
-  </figure>
 </div>
 
 
@@ -55,7 +62,7 @@
       <div class="body">
         <p class="label" style="margin:0">Real robot</p>
         <h3>One policy, two arms</h3>
-        <p>Real-to-real transfer on one task, every trial labeled. On a second, nominally identical arm the grasp got worse (exactly one gripper close in 65% of episodes, against 92%), and the overall success-rate difference was inconclusive.</p>
+        <p>Real-to-real transfer on one task, every trial labeled. A second, nominally identical arm got 0% at first; after manual calibration it still did 8 points worse (82% vs 90%).</p>
         <span class="go">Read the case study</span>
       </div>
     </a>
@@ -253,7 +260,7 @@
 <section id="about">
   <p class="label">About</p>
   <div class="prose">
-    <p>I study computer science at Cal Poly SLO. Before robotics I mostly built web apps and small tools in TypeScript and Python; those are on my <a href="https://github.com/drdonv">GitHub</a>.</p>
+    <p>I study computer science at Cal Poly SLO. I spent two years at Amazon on Kindle services, part-time while in school, and now work in manipulation robotics.</p>
     <p>The best way to reach me is through <a href="https://github.com/drdonv">GitHub</a>. <!-- TODO: replace with email --></p>
   </div>
 </section>
