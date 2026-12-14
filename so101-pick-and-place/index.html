@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>104 trials of one ACT policy on an SO-101 arm · Dhanvi Ganti</title>
-<meta name="description" content="Case study: one ACT policy, one SO-101 arm, one die, one pad, one start position. 94 of 104 recorded trials succeeded.">
+<title>One ACT policy on two nominally identical SO-101 arms · Dhanvi Ganti</title>
+<meta name="description" content="Case study: one ACT policy on two SO-101 arms, one die, one pad, one start position. Arm A: 94 of 104 trials succeeded. Arm B: 41 of 50.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -27,13 +27,16 @@
 <div class="cs-head">
   <div>
     <p class="eyebrow">Case study, December 2026</p>
-    <h1>104 trials of one ACT policy on an SO-101 arm</h1>
-    <p>One ACT policy picks up a die and places it on a paper pad. The die, pad, and start position were the same for every trial. All 104 recorded trials are in the per-trial labels and the video.</p>
+    <h1>One ACT policy on two nominally identical SO-101 arms</h1>
+    <p>How much does a policy's success rate drop on a second arm of the same model? One ACT policy, trained on demos from arm A, picks up a die and places it on a paper pad. The die, pad, and start position were held the same on both arms.</p>
+    <p style="margin-top:.75rem">Arm B succeeded 41 of 50 times against arm A's 94 of 104. At this sample size the drop is not statistically significant (p = 0.19). The clearer difference is the grasp: arm A closed the gripper exactly once in 92% of episodes, arm B in 65% (p &lt; 0.001).</p>
   </div>
   <div class="hero-num">
     <b>94/104</b>
-    <span>trials succeeded (90.4%)</span>
-    <small>94/103 excluding one run ended by a false temperature reading<br>71/72 after fixing the gripper's start pose</small>
+    <span>arm A, the arm it was trained on (90.4%)</span>
+    <b style="margin-top:1rem">41/50</b>
+    <span>arm B, after tuning its shoulder calibration (82.0%)</span>
+    <small>94/103 and 41/49 excluding one aborted run on each arm<br>Arm A: 71/72 after fixing the gripper's start pose</small>
   </div>
 </div>
 
@@ -48,6 +51,7 @@
   </figure>
 </div>
 <p class="todo" style="margin-top:1.25rem"><b>TODO(youtube-link)</b>: full video, all 104 trials, unedited policy-run segments in run order. Resets between trials were not recorded, so it is not a continuous recording.</p>
+<p class="chart-note">Both clips and the full video are arm A. Arm B's trials are not on video here.</p>
 
 <div class="cs-body">
 
@@ -70,16 +74,18 @@
         <li>Each trial: the die starts at the start spot and the arm starts from rest. The policy runs until the episode ends, then the arm moves to rest, waits 1.5 s, and the after-photo is taken. A servo reading of 65 °C or more ends the episode early.</li>
         <li>Time limit: 50 s in s02 (session logs); 25 s in s01 per the review notes. Every failed episode ran to about the limit. Most successes ended well before it (median 14.6 s in s01, 14.9 s in s02). The operator can end an episode with a key press, and the logs don't record why an episode ended.</li>
         <li>Labeling: the scorer marks each photo success, fail, or unscored (photo unusable). Every trial the scorer did not mark a success was reviewed against the video, and so was one scorer success (ep 23).</li>
+        <li>Arm B: a second SO-101 follower arm running the same checkpoint (same sha256 in its session log), the same runner and success rule, a 50 s time limit, and <code>n_spots = 1</code>. The arm-B result is one session, recorded Dec 12: 50 episodes. Arm B's after-photos were checked by hand, not against video.</li>
       </ul>
       <p class="todo"><b>TODO(episode-end-rule)</b>: how episodes were ended before the time limit.</p>
     </div>
     <dl class="specs">
-      <dt>Robot</dt><dd>SO-101 follower arm</dd>
+      <dt>Robots</dt><dd>two SO-101 follower arms (A, B)</dd>
       <dt>Policy</dt><dd>ACT, 32 teleoperated demos</dd>
       <dt>Checkpoint</dt><dd><a href="https://huggingface.co/drdonv/act_so101_saronic_yellow_32eps_armup_ending"><code>9309d0b8</code></a>, same hash in every session</dd>
       <dt>Cameras</dt><dd>top + wrist, 640×480, 30 fps</dd>
       <dt>Stack</dt><dd>LeRobot 0.6.2</dd>
-      <dt>Recorded</dt><dd>Dec 1–2, 2026</dd>
+      <dt>Arm B calib.</dt><dd><code>arm_b_follower_fit_pan0_up1p5</code></dd>
+      <dt>Recorded</dt><dd>A: Dec 1–2, 2026 · B: Dec 12, 2026</dd>
     </dl>
   </div>
 </section>
@@ -91,7 +97,32 @@
 
 <section id="results">
   <p class="label">04 · Results</p>
-  <h2>Every trial, in run order</h2>
+  <h2>Arm A vs arm B</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Measure</th><th class="num">Arm A</th><th class="num">Arm B</th><th class="num">Fisher p</th></tr></thead>
+    <tbody>
+      <tr><td><b>All recorded trials (headline)</b></td><td class="num"><b>94/104 (90.4%)</b></td><td class="num"><b>41/50 (82.0%)</b></td><td class="num">0.19</td></tr>
+      <tr><td>Excluding the aborted run (A ep 14: false temperature reading; B ep 49: camera timeout after 4 frames)</td><td class="num">94/103 (91.3%)</td><td class="num">41/49 (83.7%)</td><td class="num">0.18</td></tr>
+      <tr><td>Same, counting arm B ep 0 (borderline photo) as a failure</td><td class="num">94/103 (91.3%)</td><td class="num">40/49 (81.6%)</td><td class="num">0.11</td></tr>
+      <tr><td>Exactly one gripper close in the episode</td><td class="num">93/101 (92%)¹</td><td class="num">32/49 (65%)</td><td class="num">&lt; 0.001</td></tr>
+      <tr><td>3 or more gripper closes</td><td class="num">4/101 (4%)¹</td><td class="num">13/49 (27%)</td><td></td></tr>
+      <tr><td>Shoulder pushing down (shoulder_lift load &lt; 0) at the first close</td><td class="num">1/46²</td><td class="num">48/49</td><td></td></tr>
+    </tbody>
+  </table></div>
+  <p class="chart-note" style="margin-top:.6rem">¹ Arm A sessions s02 and s03 (101 episodes). s03 is a later arm-A session that is not in the 104. ² Arm A s03, the 46 episodes with a detectable close; raw signed servo load, median of 7 frames around the close. On arm B, all 32 one-close episodes succeeded and every failure had 3 or more closes.</p>
+
+  <h3>Where the die started</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Die start (overhead camera, 25 px cells)</th><th class="num">Arm A (103, ep 14 excluded)</th><th class="num">Arm B (49, ep 49 excluded)</th></tr></thead>
+    <tbody>
+      <tr><td>Arm A's five most common cells</td><td class="num">64/71</td><td class="num">32/36</td></tr>
+      <tr><td>Right of x = 535 px</td><td class="num">8/8</td><td class="num">2/6</td></tr>
+      <tr><td>Everywhere else</td><td class="num">22/24</td><td class="num">7/7</td></tr>
+    </tbody>
+  </table></div>
+  <p class="chart-note" style="margin-top:.6rem">In arm A's usual spots the two arms are about even. Half of arm B's failures (ep 1, 15, 16, 24) started right of x = 535 px. Ep 15 started further right than any of arm A's 151 recorded trials. Six trials can't settle it, so it's left for future work.</p>
+
+  <h2 style="margin-top:2.5rem">Arm A: every trial, in run order</h2>
   <div class="trials" id="trials">
     <ul class="legend" aria-label="Legend">
       <li><i class="s"></i>Success <span class="mono">94</span></li>
@@ -107,7 +138,7 @@
     <div class="tip" role="status"></div>
   </div>
 
-  <h3>Headline candidates</h3>
+  <h3>Arm A headline candidates</h3>
   <div class="table-wrap"><table>
     <thead><tr><th>Measure</th><th>Episodes</th><th class="num">Successes</th><th class="num">Rate</th></tr></thead>
     <tbody>
@@ -120,7 +151,7 @@
   </table></div>
   <p class="chart-note" style="margin-top:.6rem">Ep 14 counts as a non-success wherever it is in the denominator. Counting a die the policy never released as a failure (ep 23) would make the headline 93/104.</p>
 
-  <h3>Failure stages (the 10 non-successes)</h3>
+  <h3>Arm A failure stages (the 10 non-successes)</h3>
   <div class="table-wrap"><table>
     <thead><tr><th>Stage</th><th class="num">Count</th><th>Episodes</th></tr></thead>
     <tbody>
@@ -142,6 +173,7 @@
       <li><b>Place (2):</b> both are the same pattern, the arm carried the die and never released it. In ep 13 the die was still in the gripper at the 25 s limit and fell during the move to rest (51.5% overhang). In ep 71 the arm held the die over the pad for the whole 47 s, and the pad is empty in the after-photo.</li>
       <li>The same never-release behaviour appears in two trials that are not failures. In ep 23 (success) the die fell onto the pad during the move to rest with 38.8% overhang. In ep 14 (excluded) the die was held over the pad when the false temperature abort ended the run.</li>
     </ul>
+    <p><b>Arm B (8 failures):</b> failure stages have not been reviewed against video yet (UNVERIFIED). In the after-photos, ep 1, 15, 16, and 24 ended with the die right of the pad, and ep 3, 28, 29, and 32 ended past the pad's edge. All 8 had 3 or more gripper closes. Ep 49 stopped after 4 frames when the overhead camera timed out.</p>
   </div>
 </section>
 
@@ -152,11 +184,25 @@
     <p>The session logs show the bug directly. The gripper's logged start position was about 11 (almost closed) in ep 0–31 and about 37 from ep 32 on. Ep 0–31 went 23/32 and ep 32–103 went 71/72. Within s01 alone, where the time limit stayed at 25 s, ep 32–49 went 18/18.</p>
   </div>
   <p class="todo"><b>TODO(iteration-story)</b>: what was changed, what fixed it, and the alternatives that were rejected.</p>
+
+  <h3>Arm B calibration</h3>
+  <div class="prose">
+    <p>Arm B's calibration file sets each joint's zero. Three files were run as study sessions on Dec 12. They differ only in shoulder_lift, which moves how deep the gripper goes at the grasp. up2 grasped too shallow: the wrist camera shows the jaws catching the die's top edge. up1 pressed into the table. up1p5, halfway between, is the arm-B result. It still presses at most grasps, but less than up1 (median shoulder_lift load −56 vs −86; arm A +26).</p>
+  </div>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Session</th><th>Calibration</th><th>shoulder_lift vs up2</th><th class="num">Episodes</th><th class="num">Exactly one close</th><th class="num">Pushing down at close</th><th>Outcome</th></tr></thead>
+    <tbody>
+      <tr><td>s01</td><td><code>up2</code></td><td>0</td><td class="num">28</td><td class="num">11/28</td><td class="num">8/28</td><td>scorer 21/25 usable photos; not reviewed</td></tr>
+      <tr><td>s02</td><td><code>up1</code></td><td>+15 counts (≈1.3°)</td><td class="num">4</td><td class="num">not computed</td><td class="num">4/4</td><td>not scored</td></tr>
+      <tr><td>s03</td><td><code>up1p5</code></td><td>+8 counts (≈0.7°)</td><td class="num">50</td><td class="num">32/49</td><td class="num">48/49</td><td><b>41/50, the arm-B result</b></td></tr>
+    </tbody>
+  </table></div>
+  <p class="chart-note" style="margin-top:.6rem">s01 and s02 are calibration iterations and aren't counted. Short exploratory runs on Dec 8–9 with other arm-B calibration files weren't scored with the photo rule and aren't counted either.</p>
 </section>
 
 <section id="frontier">
   <p class="label">07 · Frontier</p>
-  <div class="prose"><p>This arm-A run is recorded as the baseline for a planned two-arm policy-transfer study.</p></div>
+  <div class="prose"><p>The arm A vs arm B comparison is the first result of the two-arm policy-transfer study. An open question, not tested here: whether arm B's failures depend on where the die starts. Arm B went 2/6 with the die right of x = 535 px, where arm A went 8/8, but six trials can't settle it.</p></div>
   <p class="todo"><b>TODO(frontier)</b></p>
 </section>
 
@@ -165,7 +211,12 @@
   <h2>Limits</h2>
   <div class="prose">
     <ul>
-      <li><b>Narrow scope.</b> One die, one pad, one scripted start position, one arm, one checkpoint, a fixed scene and lighting. The hand reset was not measured per trial. This says nothing about other objects, positions, lighting, or arms.</li>
+      <li><b>Narrow scope.</b> One die, one pad, one scripted start position, two arms of the same model, one checkpoint, a fixed scene and lighting. The hand reset was not measured per trial. This says nothing about other objects, positions, lighting, or arms.</li>
+      <li><b>Arm B was tuned on this task.</b> Its calibration was picked after watching it grasp in two earlier sessions on the same task, so the arm-B number is for a tuned arm B, not an out-of-the-box one.</li>
+      <li><b>Arm B is one session</b>, 49 usable episodes against arm A's 103. The success-rate gap is not significant at this size (p = 0.18–0.19).</li>
+      <li><b>Recorded 10 days apart.</b> Arm A ran Dec 1–2, arm B Dec 12. The scene was set up again and lighting was not measured. 36 of arm B's 49 starts were in arm A's five most common cells, against 71 of arm A's 103.</li>
+      <li><b>Arm B ep 0 is a judgment call.</b> The scorer couldn't use the photo (the die's blob merged with its shadow). A hand measurement puts about 53% of the die's top face on the pad, so it passes the 50% rule by a small margin. As a failure, arm B is 40/49.</li>
+      <li><b>Contact measures use the servo's raw load register.</b> A negative shoulder_lift load is read as pushing down. It is not in physical units.</li>
       <li><b>Per-trial segments, not continuous footage.</b> Only the policy-run segment of each trial was recorded. Resets were not filmed.</li>
       <li><b>Scorer vs. video review.</b> Of 104 photos the scorer passed 89 (all kept), failed 7 (video review overturned one, ep 50, a stale after-photo), and could not score 8. One reviewer made every video-review label.</li>
       <li><b>Open item, scorer buckets:</b> the reported 89 sure successes / 6 fails / 8 unusable sums to 103; the labels give 89 / 7 / 8 = 104, with ep 14 in the unusable bucket. Not reconciled.</li>
@@ -173,7 +224,7 @@
       <li><b>Stage labels.</b> Review used only grasp (never lifted) and place (carried but ended more than 50% off the pad). Reach and lift were never separate labels, so their 0 counts mean none was labeled that way.</li>
       <li><b>Changes between sessions.</b> The time limit went from 25 s (s01) to 50 s (s02), and 54 of the 72 post-fix trials are from s02.</li>
       <li><b>The scorer measures in pixels</b>, with no mm calibration. The die is nearly as dark as the table, so it is only visible on the paper or the tape border.</li>
-      <li><b>Not in these 104.</b> A later session, s03, with the same settings went 41/46 (one aborted run excluded; 1 grasp and 4 place failures). A separate 2-episode s01 dataset recorded three minutes before ep 0 is not counted.</li>
+      <li><b>Arm A runs not in these 104.</b> A later arm-A session, s03, with the same settings went 41/46 (one aborted run excluded; 1 grasp and 4 place failures). A separate 2-episode s01 dataset recorded three minutes before ep 0 is not counted.</li>
     </ul>
     <p class="todo"><b>TODO(earlier-s01-dataset)</b>: say what those two runs were.</p>
     <p class="more"><a href="https://github.com/drdonv/so101-pick-and-place-case-study">Full write-up and per-trial labels on GitHub →</a></p>
