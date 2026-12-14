@@ -289,5 +289,6 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && !still ? e.target.play().catch(() => {}) : e.target.pause()));
 document.querySelectorAll('video[data-auto]').forEach(v => { if (still) v.controls = true; io.observe(v); });
 </script>
+<script data-goatcounter="https://drdonv.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
