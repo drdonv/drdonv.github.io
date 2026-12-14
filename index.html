@@ -24,20 +24,25 @@
 <main class="wrap">
 
 <div class="hero">
-  <div>
+  <div class="hero-text">
+  <div class="hero-head">
     <p class="eyebrow">Robot learning, Cal Poly SLO</p>
-    <h1>I teach a low-cost robot arm new tasks from a few dozen demonstrations, then measure how often it actually works.</h1>
+    <h1>One policy, two arms. What changed?</h1>
+  </div>
+  <div class="hero-body">
+    <p>I ran the same ACT checkpoint on the SO-101 arm it was trained on and on a second, nominally identical SO-101, on one pick-and-place task. The second arm's shoulder calibration had to be tuned for the task, and it re-grasped more often. The overall success-rate difference was inconclusive (Fisher p = 0.19).</p>
     <p>I'm a computer science student at Cal Poly San Luis Obispo. I record teleoperated demos on an SO-101 arm, train imitation-learning and vision-language-action policies on them (ACT, π0.5) with LeRobot, and use LLMs to plan multi-step tasks on top of those policies.</p>
     <div class="btns">
-      <a class="btn primary" href="so101-pick-and-place/">Read the two-arm case study →</a>
+      <a class="btn primary" href="so101-pick-and-place/">Read the two-arm study →</a>
       <a class="btn" href="https://github.com/drdonv">GitHub</a>
       <a class="btn" href="https://huggingface.co/drdonv">Hugging Face</a>
       <!-- TODO: email / LinkedIn / resume -->
     </div>
   </div>
+  </div>
   <figure class="clip">
     <video src="/assets/so101-ep46-success.mp4" poster="/assets/so101-ep46-poster.jpg" muted loop playsinline preload="metadata" data-auto></video>
-    <figcaption>Trial 46 of 104, at normal speed.</figcaption>
+    <figcaption>Arm A, ep 46, at normal speed.</figcaption>
   </figure>
 </div>
 
@@ -49,8 +54,8 @@
       <div class="thumb"><img src="/assets/so101-ep46-poster.jpg" alt="Overhead view of the SO-101 arm placing a die on the paper pad"></div>
       <div class="body">
         <p class="label" style="margin:0">Real robot</p>
-        <h3>One policy, two arms: 94/104 and 41/50</h3>
-        <p>Every trial labeled. On a second, supposedly identical arm the success drop isn't significant at this size, but the grasp got worse: exactly one gripper close in 65% of episodes, against 92%.</p>
+        <h3>One policy, two arms</h3>
+        <p>Real-to-real transfer on one task, every trial labeled. On a second, nominally identical arm the grasp got worse (exactly one gripper close in 65% of episodes, against 92%), and the overall success-rate difference was inconclusive.</p>
         <span class="go">Read the case study</span>
       </div>
     </a>
