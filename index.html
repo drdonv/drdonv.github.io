@@ -9,7 +9,7 @@
 <script>
 // Old links to sections of the homepage now go to that project's page.
 const moved = { '#vlm-judge': '/ai-judge/', '#hackathon': '/hackathon/', '#pusht': '/denoising/', '#pusht-sac': '/rewards/',
-  '#die-pick': 'https://drdonv.github.io/threesixfive/so101_die/', '#hub': 'https://huggingface.co/drdonv' }[location.hash];
+  '#die-pick': '/seniorproject/', '#hub': 'https://huggingface.co/drdonv' }[location.hash];
 if (moved) location.replace(moved);
 </script>
 </head>
@@ -42,9 +42,6 @@ if (moved) location.replace(moved);
 </li>
 </ul>
 </main>
-<footer>
-<p>Also: <a href="https://drdonv.github.io/threesixfive/so101_die/">ten runs in a row from an earlier robot</a>, misses included, and <a href="https://huggingface.co/drdonv">all my models and data</a>.</p>
-</footer>
 <script>
 // Clips play while on screen. Nothing moves if the visitor asked for reduced motion.
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
