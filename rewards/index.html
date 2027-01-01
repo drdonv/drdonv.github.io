@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The agent that learned to stop short · Dhanvi Ganti</title>
+<meta name="description" content="I trained an agent from scratch to push a T-shaped block onto a target.">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<p class="back"><a href="/">← Dhanvi Ganti</a></p>
+<main>
+<h1>The agent that learned to stop short</h1>
+<p class="lead">I trained an agent from scratch to push a T-shaped block onto a target. It got close, then parked.</p>
+<figure>
+<video src="/assets/pusht-stops-short.mp4" poster="/assets/pusht-stops-short.jpg" controls muted playsinline preload="none"></video>
+<figcaption>The best of my four versions. It covers 93% of the target, then stops. A win needs 95%.</figcaption>
+</figure>
+<h2>The problem</h2>
+<p>The standard game pays up to 1 point for every moment the block is near the target, and a win ends the game. So waiting at 90% is worth about 95 points, and winning is worth 1. Finishing is a bad deal.</p>
+<h2>What I tried</h2>
+<p>I trained it with four different ways of scoring. Charging a point for every step makes waiting expensive, but on its own it did slightly worse. What helped most was also scoring how well the block's position and angle matched the target. The typical run went from covering 79% of the target to 86%.</p>
+<p>It still parks just short, though. At the end of training it won none of its 50 test games.</p>
+<h2>The catch</h2>
+<p>I trained each version only once, so the small gaps between them could be luck.</p>
+</main>
+<footer><p class="links"><a href="https://github.com/drdonv/rl-pusht">Code and results</a><a href="/assets/pusht-sac-rewards-10007.mp4">All four versions side by side</a></p></footer>
+<script data-goatcounter="https://drdonv.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

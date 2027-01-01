@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A robot that checks its work with Claude · Dhanvi Ganti</title>
+<meta name="description" content="Jake Maier and I built this at X Square Robot's Embodied AI Hackathon, and it took 3rd place.">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<p class="back"><a href="/">← Dhanvi Ganti</a></p>
+<main>
+<h1>A robot that checks its work with Claude</h1>
+<p class="lead">Jake Maier and I built this at X Square Robot's Embodied AI Hackathon, and it took 3rd place.</p>
+<figure>
+<video src="/assets/hackathon-flower-reel.mp4" poster="/assets/hackathon-flower-reel-poster.jpg" controls muted playsinline preload="none"></video>
+<figcaption>The robot puts a flower in a bottle, in real time. <a href="https://x.com/drdonv1/status/2124380756592201810">Full video on X</a></figcaption>
+</figure>
+<h2>How it works</h2>
+<p>The robot came with a model that can do one small thing at a time, like "pick up the carrot". We put Claude in charge of the rest.</p>
+<ol>
+<li>Claude turns a chore into a list of small steps.</li>
+<li>The robot does one step, then holds still.</li>
+<li>Claude looks through the camera. If the step worked, they move on. If not, the robot tries again with different wording, or backs off and opens its gripper.</li>
+</ol>
+<p>We didn't change the robot's model at all. Our code sits between it and the robot, and only rewrites the instruction. It also shuts things down if a command would jump the arm more than 15 cm.</p>
+</main>
+<footer><p class="links"><a href="https://www.linkedin.com/feed/update/urn:li:activity:7531293674115149824/">Jake's write-up on LinkedIn</a></p></footer>
+<script data-goatcounter="https://drdonv.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

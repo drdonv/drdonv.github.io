@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can a robot get away with thinking less? · Dhanvi Ganti</title>
+<meta name="description" content="I cut a robot model's planning from 100 steps to 5, and I couldn't measure a difference.">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<p class="back"><a href="/">← Dhanvi Ganti</a></p>
+<main>
+<h1>Can a robot get away with thinking less?</h1>
+<p class="lead">I cut a robot model's planning from 100 steps to 5, and I couldn't measure a difference.</p>
+<figure>
+<video src="/assets/pusht-win.mp4" poster="/assets/pusht-win.jpg" controls muted playsinline preload="none"></video>
+<figcaption>The game: the blue dot has to push the gray T onto the green one. This run used 100 steps.</figcaption>
+</figure>
+<h2>Why it matters</h2>
+<p>This kind of model, called a diffusion policy, starts each move as random noise and cleans it up a little at a time. People often use 100 rounds of cleanup. Every round takes time, and a real robot has to wait for it.</p>
+<h2>What happened</h2>
+<p>The model played the same 100 games at five different settings. This is how many it won:</p>
+<dl class="bars">
+<dt>100 steps</dt><dd><span class="bar" style="--v:0.730">73%</span></dd>
+<dt>50 steps</dt><dd><span class="bar" style="--v:0.650">65%</span></dd>
+<dt>25 steps</dt><dd><span class="bar" style="--v:0.600">60%</span></dd>
+<dt>10 steps</dt><dd><span class="bar" style="--v:0.680">68%</span></dd>
+<dt>5 steps</dt><dd><span class="bar" style="--v:0.700">70%</span></dd>
+</dl>
+<p>Five steps does a twentieth of the work of 100.</p>
+<h2>The catch</h2>
+<p>With 100 games per setting, a gap this small could be luck, including the dip at 25. So I can't say that 5 steps is just as good, only that it isn't clearly worse.</p>
+</main>
+<footer><p class="links"><a href="https://drdonv.github.io/threesixfive/pusht_sims/">Watch all 500 games</a></p></footer>
+<script data-goatcounter="https://drdonv.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

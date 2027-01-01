@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can AI tell when a robot fails? · Dhanvi Ganti</title>
+<meta name="description" content="Mostly, once I told it exactly what counts as a success.">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<p class="back"><a href="/">← Dhanvi Ganti</a></p>
+<main>
+<h1>Can AI tell when a robot fails?</h1>
+<p class="lead">Mostly, once I told it exactly what counts as a success.</p>
+<figure>
+<video src="/assets/vlm-judge.mp4" poster="/assets/vlm-judge-poster.jpg" controls muted playsinline preload="none"></video>
+<figcaption>The whole story in 38 seconds, no sound.</figcaption>
+</figure>
+<h2>Why I tried this</h2>
+<p>Once, my robot carried the die to the pad and never let go. The die fell as the arm moved away. My scoring code only checks the last photo, so it said success. Train a robot on scores like that and you teach it the wrong thing. I wondered if AI models judge any better.</p>
+<h2>What happened</h2>
+<p>Six models looked at five photos from each of 148 attempts. This is how many of the 14 failures each one called a success:</p>
+<p class="key"><span><i class="old"></i>my first instructions</span><span><i></i>clearer instructions</span></p>
+<dl class="bars">
+<dt>GPT-6.3 Astra</dt><dd><span class="bar old" style="--v:0.167">1</span><span class="bar" style="--v:0.000">0</span></dd>
+<dt>DeepSeek V4.1 Flash</dt><dd><span class="bar old" style="--v:0.667">4</span><span class="bar" style="--v:0.000">0</span></dd>
+<dt>Gemini 4 Argon</dt><dd><span class="bar old" style="--v:0.667">4</span><span class="bar" style="--v:0.000">0</span></dd>
+<dt>Claude Opus 5.6</dt><dd><span class="bar old" style="--v:0.333">2</span><span class="bar" style="--v:0.167">1</span></dd>
+<dt>Kimi K3.1 Pro</dt><dd><span class="bar old" style="--v:1.000">6</span><span class="bar" style="--v:0.167">1</span></dd>
+<dt>Grok 4.7</dt><dd><span class="bar old" style="--v:1.000">6</span><span class="bar" style="--v:0.500">3</span></dd>
+</dl>
+<p>Nearly every mistake was the same one: the robot was still holding the die. I had never said it had to let go. Once I did, 23 mistakes became 5.</p>
+<h2>The catch</h2>
+<p>14 failures is too few to rank the models. I also fixed my instructions using these same attempts, so the real test is new ones. And Claude helped me label the attempts it was later graded on.</p>
+</main>
+<footer><p class="links"><a href="https://github.com/drdonv/so101-vlm-judge">Every photo, prompt and answer</a></p></footer>
+<script data-goatcounter="https://drdonv.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
