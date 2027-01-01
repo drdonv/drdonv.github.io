@@ -66,6 +66,47 @@
         <span class="go">Read the case study</span>
       </div>
     </a>
+    <a class="card" href="#vlm-judge">
+      <div class="thumb" style="display:grid;place-items:center;background:var(--surface);border-bottom:1px solid var(--rule)">
+        <svg viewBox="0 0 300 150" width="88%" aria-hidden="true">
+          <g font-family="JetBrains Mono, monospace" font-size="9" fill="var(--ink-2)" text-anchor="middle">
+            <rect x="14" y="107" width="16" height="15" rx="3" style="fill:var(--grasp)"/>
+            <text x="22" y="102">1</text>
+            <text x="40" y="117">0</text>
+            <text x="31" y="138">Astra</text>
+            <rect x="61" y="62" width="16" height="60" rx="3" style="fill:var(--grasp)"/>
+            <text x="69" y="57">4</text>
+            <text x="87" y="117">0</text>
+            <text x="78" y="138">DeepSeek</text>
+            <rect x="108" y="62" width="16" height="60" rx="3" style="fill:var(--grasp)"/>
+            <text x="116" y="57">4</text>
+            <text x="134" y="117">0</text>
+            <text x="125" y="138">Gemini</text>
+            <rect x="155" y="92" width="16" height="30" rx="3" style="fill:var(--grasp)"/>
+            <text x="163" y="87">2</text>
+            <rect x="173" y="107" width="16" height="15" rx="3" style="fill:var(--ok)"/>
+            <text x="181" y="102">1</text>
+            <text x="172" y="138">Opus</text>
+            <rect x="202" y="32" width="16" height="90" rx="3" style="fill:var(--grasp)"/>
+            <text x="210" y="27">6</text>
+            <rect x="220" y="107" width="16" height="15" rx="3" style="fill:var(--ok)"/>
+            <text x="228" y="102">1</text>
+            <text x="219" y="138">Kimi</text>
+            <rect x="249" y="32" width="16" height="90" rx="3" style="fill:var(--grasp)"/>
+            <text x="257" y="27">6</text>
+            <rect x="267" y="77" width="16" height="45" rx="3" style="fill:var(--ok)"/>
+            <text x="275" y="72">3</text>
+            <text x="266" y="138">Grok</text>
+          </g>
+        </svg>
+      </div>
+      <div class="body">
+        <p class="label" style="margin:0">Evaluation</p>
+        <h3>Can AI models judge whether a robot succeeded?</h3>
+        <p>Six vision-language models graded 148 of my SO-101 trials. With my first prompt they passed 23 failures between them; one rewrite cut that to 5.</p>
+        <span class="go">See the results</span>
+      </div>
+    </a>
     <a class="card" href="#hackathon">
       <div class="thumb"><img src="/assets/hackathon-flower-poster.jpg" alt="Two-armed robot handing over a flower" style="object-position:center 35%"></div>
       <div class="body">
@@ -113,6 +154,63 @@
         <span class="go">Watch the runs</span>
       </div>
     </a>
+  </div>
+</section>
+
+<section id="vlm-judge">
+  <p class="label">Evaluation</p>
+  <div class="project">
+    <div>
+      <h2>Can AI models judge whether a robot succeeded?</h2>
+      <p class="dek">I asked six vision-language models to grade 148 trials of my SO-101 arm putting a die on a pad. With my first prompt, the worst two each passed 6 of the 14 failed trials. Telling them the gripper has to let go fixed most of it.</p>
+      <div class="pair" style="align-items:start">
+        <figure class="media">
+          <video src="/assets/vlm-judge.mp4" poster="/assets/vlm-judge-poster.jpg" controls muted playsinline preload="none"></video>
+          <figcaption>The trial that fooled my scoring code, and how the models did. 38 seconds, no sound.</figcaption>
+        </figure>
+        <div class="prose">
+          <h3 style="margin-top:0">Why I did this</h3>
+          <p>In one trial the arm carried the die to the pad and never let go. The die fell out as the arm moved away. My scoring code only checks the final photo, so it counted a success.</p>
+          <p>Robots can be trained on scores like that, and a wrong pass rewards the wrong behavior. I wanted to know if AI models judge any better. Four of the six passed that trial too.</p>
+        </div>
+      </div>
+      <h3>Failed trials each model called a success, out of 14</h3>
+      <figure class="chart">
+        <svg viewBox="0 0 400 272" style="max-width:480px" role="img" aria-labelledby="judge-t">
+          <title id="judge-t">Failed trials called a success, out of 14, first prompt then revised prompt: GPT-6.3 Astra 1 then 0; DeepSeek V4.1 Flash 4 then 0; Gemini 4 Argon 4 then 0; Claude Opus 5.6 2 then 1; Kimi K3.1 Pro 6 then 1; Grok 4.7 6 then 3.</title>
+          <rect x="138" y="6" width="11" height="11" rx="2" style="fill:var(--grasp)"/><text class="tick" x="155" y="16">first prompt</text>
+          <rect x="256" y="6" width="11" height="11" rx="2" style="fill:var(--ok)"/><text class="tick" x="273" y="16">revised prompt</text>
+<g class="bar" tabindex="0"><title>GPT-6.3 Astra: first prompt 1/14 (95% CI 1–31%), revised prompt 0/14 (95% CI 0–22%)</title><rect class="hit" x="0" y="29" width="400" height="38"/><text class="val" x="128" y="52" text-anchor="end">GPT-6.3 Astra</text><path style="fill:var(--grasp)" d="M138,34 H172 Q176,34 176,38 V43 Q176,47 172,47 H138 Z"/><text class="val" x="182" y="45">1</text><text class="val" x="144" y="60">0</text></g>
+<g class="bar" tabindex="0"><title>DeepSeek V4.1 Flash: first prompt 4/14 (95% CI 12–55%), revised prompt 0/14 (95% CI 0–22%)</title><rect class="hit" x="0" y="69" width="400" height="38"/><text class="val" x="128" y="92" text-anchor="end">DeepSeek V4.1 Flash</text><path style="fill:var(--grasp)" d="M138,74 H286 Q290,74 290,78 V83 Q290,87 286,87 H138 Z"/><text class="val" x="296" y="85">4</text><text class="val" x="144" y="100">0</text></g>
+<g class="bar" tabindex="0"><title>Gemini 4 Argon: first prompt 4/14 (95% CI 12–55%), revised prompt 0/14 (95% CI 0–22%)</title><rect class="hit" x="0" y="109" width="400" height="38"/><text class="val" x="128" y="132" text-anchor="end">Gemini 4 Argon</text><path style="fill:var(--grasp)" d="M138,114 H286 Q290,114 290,118 V123 Q290,127 286,127 H138 Z"/><text class="val" x="296" y="125">4</text><text class="val" x="144" y="140">0</text></g>
+<g class="bar" tabindex="0"><title>Claude Opus 5.6: first prompt 2/14 (95% CI 4–40%), revised prompt 1/14 (95% CI 1–31%)</title><rect class="hit" x="0" y="149" width="400" height="38"/><text class="val" x="128" y="172" text-anchor="end">Claude Opus 5.6</text><path style="fill:var(--grasp)" d="M138,154 H210 Q214,154 214,158 V163 Q214,167 210,167 H138 Z"/><text class="val" x="220" y="165">2</text><path style="fill:var(--ok)" d="M138,169 H172 Q176,169 176,173 V178 Q176,182 172,182 H138 Z"/><text class="val" x="182" y="180">1</text></g>
+<g class="bar" tabindex="0"><title>Kimi K3.1 Pro: first prompt 6/14 (95% CI 21–67%), revised prompt 1/14 (95% CI 1–31%)</title><rect class="hit" x="0" y="189" width="400" height="38"/><text class="val" x="128" y="212" text-anchor="end">Kimi K3.1 Pro</text><path style="fill:var(--grasp)" d="M138,194 H362 Q366,194 366,198 V203 Q366,207 362,207 H138 Z"/><text class="val" x="372" y="205">6</text><path style="fill:var(--ok)" d="M138,209 H172 Q176,209 176,213 V218 Q176,222 172,222 H138 Z"/><text class="val" x="182" y="220">1</text></g>
+<g class="bar" tabindex="0"><title>Grok 4.7: first prompt 6/14 (95% CI 21–67%), revised prompt 3/14 (95% CI 8–48%)</title><rect class="hit" x="0" y="229" width="400" height="38"/><text class="val" x="128" y="252" text-anchor="end">Grok 4.7</text><path style="fill:var(--grasp)" d="M138,234 H362 Q366,234 366,238 V243 Q366,247 362,247 H138 Z"/><text class="val" x="372" y="245">6</text><path style="fill:var(--ok)" d="M138,249 H248 Q252,249 252,253 V258 Q252,262 248,262 H138 Z"/><text class="val" x="258" y="260">3</text></g>
+          <line class="grid" x1="138" x2="138" y1="28" y2="268"/>
+        </svg>
+        <figcaption>Lower is better. Each model saw the same five overhead frames per trial. Hover a row for 95% confidence intervals.</figcaption>
+      </figure>
+      <div class="prose">
+        <h3>What I found</h3>
+        <ul>
+          <li><b>Almost every wrong pass was the same mistake.</b> In 22 of the 23, the arm held the die over the pad and never let go. My first prompt never said it had to.</li>
+          <li><b>One rewrite helped in both directions.</b> Wrong passes fell from 23 to 5 across the six models. Fewer good trials were marked as failures too: GPT-6.3 Astra went from 15 of 134 to 0, and Claude Opus 5.6 from 7 to 1.</li>
+          <li><b>Overall agreement hides the problem.</b> With the first prompt, Grok 4.7 agreed with the labels on 96% of trials and still passed 6 of the 14 failures, because most trials were successes.</li>
+          <li><b>Full video didn't fix it.</b> Gemini 4 Argon, given the whole clip and the first prompt, still passed 5 of the 14.</li>
+        </ul>
+        <h3>Reading it honestly</h3>
+        <p>With only 14 failures, one trial moves a score by 7 points, so most gaps between models could be noise. I also rewrote the prompt after seeing the mistakes on these same trials, so the revised scores don't predict how it would do on new ones.</p>
+        <p>Claude Opus 5.6 helped label the trials and is also one of the six judges. I watched the failures myself, but not all 134 successes. A success here means the gripper picked the die up and let go of it on the pad. That's stricter than the photo rule in the <a href="seniorproject/">two-arm study</a>, so the failure counts differ.</p>
+      </div>
+      <p class="more"><a href="https://github.com/drdonv/so101-vlm-judge">Frames, prompts and every answer on GitHub →</a></p>
+    </div>
+    <dl class="specs">
+      <dt>Task</dt><dd>Die pick-and-place, SO-101 arm</dd>
+      <dt>Trials</dt><dd>148: 134 successes, 14 failures</dd>
+      <dt>Input</dt><dd>5 overhead frames per trial</dd>
+      <dt>Models</dt><dd>GPT-6.3 Astra, DeepSeek V4.1 Flash, Gemini 4 Argon, Claude Opus 5.6, Kimi K3.1 Pro, Grok 4.7</dd>
+      <dt>Result</dt><dd>Wrong passes 23 → 5 after one prompt rewrite, same trials</dd>
+    </dl>
   </div>
 </section>
 
@@ -309,7 +407,7 @@
 
 </main>
 
-<footer><div class="wrap">Dhanvi Ganti · updated December 2026</div></footer>
+<footer><div class="wrap">Dhanvi Ganti · updated January 2027</div></footer>
 
 <script>
 // Hero clip plays when in view; PushT clips load and play only when scrolled to. Reduced motion: no autoplay.
